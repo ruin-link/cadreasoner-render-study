@@ -1,0 +1,28 @@
+{
+  "application": "Microsoft Word (existing local desktop instance, COM read-only)",
+  "verified_local": "2026-12-17 10:26 +08:00",
+  "document": "G2_CADReasoner_课程报告_初稿v0.1.docx",
+  "actual_total_pages": 22,
+  "heading1_actual_pages": {
+    "1 任务概述": 4,
+    "2 网络框图及各部分详细说明": 5,
+    "3 网络涉及的基本概念与基础理论": 7,
+    "4 网络训练算法介绍": 8,
+    "5 实验数据集介绍": 10,
+    "6 实验环境搭建过程与截图": 11,
+    "7 实验步骤与过程截图": 12,
+    "8 实验结果与分析": 15,
+    "9 体会总结": 20,
+    "10 参考文献": 21,
+    "11 代码清单": 21
+  },
+  "toc_matches_actual_heading_pages": true,
+  "body_scope": "sections 1-8 start page4; section9 starts page20; body occupies pages4-19 completely plus part of page20; 12-20 page requirement satisfied under either physical-page or printed-page-span counting.",
+  "images": 6,
+  "screenshots_genuine": [
+    "fig2_environment.png",
+    "fig4_run_log.png"
+  ],
+  "tables": 9,
+  "note": "tables count includes invisible cover layout table and scoring summary table"
+}

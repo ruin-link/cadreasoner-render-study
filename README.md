@@ -96,6 +96,7 @@ $env:G2_HF_CACHE_ROOT = $cache
 
 - `report/assets/fig2_environment.png` 与 `fig4_run_log.png` 是在本机 `http://localhost:8888` JupyterLab 中真实执行只读证据 Notebook 后由浏览器截取的原始截图，仅裁掉下方通知遮挡的空白。它们不是用日志文字重新绘制的仿真界面。
 - `report/assets/fig1_architecture.png` 为实测配置/权重头/源码核对后的结构图；`fig3_input_treatments.png` 是真实送入模型的 PNG 拼版；`fig5/fig6` 由原始聚合 CSV 绘制。
+- 报告 DOCX 已在真实 Microsoft Word 中打开并重新分页核验：总计 22 页，11 个一级标题实际页码写入目录并逐项匹配（`report/word_layout_check.json`）；第 1 节始于第 4 页、第 9 节始于第 20 页，第 1—8 节正文满足 12—20 页限制。
 - 11件小样本包含课程演示数据，不能确认独立于预训练语料；本研究只做冻结推理、单检查点、贪心单候选、两轮，不构成对原论文基准的重新训练复现。报告将其定位为带明确边界的受控敏感性试点。
 
 ## 引用
