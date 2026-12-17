@@ -1,0 +1,17 @@
+﻿Raw per-iteration rows: 139 skipped: 15
+
+AGGREGATE (all CD values are official x1000 scale; N is the denominator):
+base_8v_native_black       iter1  N=11 exec=11/11 valid=11 Ncd=11 CDmed=   0.1717 CDmean=   0.1676 budget= 0 ok=11
+base_8v_native_black       iter2  N=11 exec=11/11 valid=11 Ncd=11 CDmed=   0.1636 CDmean=   0.1666 budget= 0 ok=11
+views4_native_black        iter1  N=11 exec= 7/11 valid= 7 Ncd= 7 CDmed=  21.9639 CDmean=  33.5636 budget= 1 degenerate_cad_shape=1; ok=7; runtime_error=2; syntax_error=1
+views4_native_black        iter2  N= 7 exec= 6/ 7 valid= 6 Ncd= 6 CDmed=  30.6815 CDmean=  39.9144 budget= 1 ok=6; syntax_error=1
+views2_native_black        iter1  N=11 exec= 8/11 valid= 8 Ncd= 8 CDmed=  64.4122 CDmean=  85.0338 budget= 0 ok=8; runtime_error=3
+views2_native_black        iter2  N= 8 exec= 5/ 8 valid= 5 Ncd= 5 CDmed= 109.3335 CDmean= 105.6109 budget= 3 ok=5; syntax_error=3
+res_low112_black           iter1  N=11 exec= 8/11 valid= 8 Ncd= 8 CDmed= 110.6101 CDmean= 132.5209 budget= 3 ok=8; syntax_error=3
+res_low112_black           iter2  N= 8 exec= 6/ 8 valid= 6 Ncd= 6 CDmed= 136.3464 CDmean= 172.2593 budget= 2 ok=6; syntax_error=2
+res_high336_black          iter1  N=11 exec= 9/11 valid= 9 Ncd= 9 CDmed=  59.0358 CDmean=  57.1042 budget= 1 ok=9; runtime_error=1; syntax_error=1
+res_high336_black          iter2  N= 9 exec= 8/ 9 valid= 8 Ncd= 8 CDmed=  48.1487 CDmean=  65.3345 budget= 1 ok=8; syntax_error=1
+bg_white                   iter1  N=11 exec= 8/11 valid= 8 Ncd= 8 CDmed=   4.0596 CDmean=   7.2761 budget= 1 ok=8; runtime_error=2; syntax_error=1
+bg_white                   iter2  N= 8 exec= 8/ 8 valid= 8 Ncd= 8 CDmed=   4.0067 CDmean=   6.5582 budget= 0 ok=8
+bg_gray                    iter1  N=11 exec=11/11 valid=11 Ncd=11 CDmed=   0.2169 CDmean=   0.4406 budget= 0 ok=11
+bg_gray                    iter2  N=11 exec=11/11 valid=11 Ncd=11 CDmed=   0.2099 CDmean=   0.3756 budget= 0 ok=11
