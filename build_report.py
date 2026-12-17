@@ -971,7 +971,7 @@ code_block([
 
 
 def save_document():
-    out = OUTDIR / "G2_CADReasoner_课程报告_初稿v0.1.docx"
+    out = OUTDIR / "CADReasoner渲染质量实验报告_初稿v0.1.docx"
     doc.save(str(out))
     print(out)
     return out
