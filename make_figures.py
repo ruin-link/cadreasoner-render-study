@@ -1,8 +1,7 @@
-"""Generate report figures ONLY from actual experiment artifacts.
+"""画报告里的结构图、输入对照图和结果统计图。
 
-Run with D:\\cadreasoner_env\\python.exe (matplotlib/Pillow available).
-The console snapshots are typography renderings of the real captured stdout
-or raw JSONL events; the input examples and result plots read real artifacts.
+用 D:\\cadreasoner_env\\python.exe 运行。图2、图4是浏览器截图原件，
+不由这个脚本生成；这里只根据实际输入PNG、汇总CSV画分析用的图。
 """
 
 from __future__ import annotations
@@ -104,74 +103,6 @@ def make_architecture():
     return out
 
 
-def mono(lines, width=118, title="", font_size=25, title_size=25, line_gap=9, bg="#0B1220"):
-    font = ImageFont.truetype(r"C:\Windows\Fonts\consola.ttf", font_size)
-    # Microsoft YaHei for Chinese glyphs is mixed per character through fallback.
-    cjk = ImageFont.truetype(r"C:\Windows\Fonts\msyh.ttc", font_size)
-    tfont = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", title_size)
-    wrapped = []
-    for line in lines:
-        line = line.rstrip("\n")
-        if not line:
-            wrapped.append("")
-            continue
-        # console-style wrap; log lines are mostly ASCII
-        while len(line) > width:
-            wrapped.append(line[:width])
-            line = "    " + line[width:]
-        wrapped.append(line)
-    pad_x, pad_y, title_h = 36, 28, 58 if title else 0
-    # Estimate using font metrics
-    tmp = Image.new("RGB", (10, 10))
-    d = ImageDraw.Draw(tmp)
-    line_h = font_size + line_gap
-    max_w = 0
-    for s in [title] + wrapped:
-        if not s:
-            continue
-        f = tfont if s == title and title else font
-        max_w = max(max_w, int(d.textlength(s, font=f)))
-    W = max(980, max_w + pad_x * 2)
-    H = pad_y * 2 + title_h + max(1, len(wrapped)) * line_h + 14
-    W = ((W + 15) // 16) * 16
-    H = ((H + 15) // 16) * 16
-    img = Image.new("RGB", (W, H), bg)
-    d = ImageDraw.Draw(img)
-    # title strip and dots
-    if title:
-        d.rectangle([0, 0, W, title_h + 4], fill="#111C2E")
-        d.ellipse((24, 21, 40, 37), fill="#F87171")
-        d.ellipse((52, 21, 68, 37), fill="#FBBF24")
-        d.ellipse((80, 21, 96, 37), fill="#34D399")
-        d.text((120, 13), title, font=tfont, fill="#E5E7EB")
-        d.line((0, title_h + 4, W, title_h + 4), fill="#334155", width=1)
-    y = pad_y + title_h
-    for s in wrapped:
-        x = pad_x
-        for ch in s:
-            f = cjk if ord(ch) > 0x2E7F else font
-            col = "#E5E7EB"
-            if s.startswith("$") and ch == "$":
-                col = "#86EFAC"
-            elif s.startswith("G2_RENDER_STUDY"):
-                col = "#7DD3FC"
-            elif s.lstrip().startswith("timestamp"):
-                col = "#A7F3D0"
-            d.text((x, y), ch, font=f, fill=col)
-            x += d.textlength(ch, font=f)
-        y += line_h
-    return img
-
-
-def make_environment_evidence():
-    txt = (HERE / "artifacts" / "evidence" / "environment_utf8.txt").read_text(encoding="utf-8")
-    lines = [l for l in txt.splitlines() if l.strip()]
-    img = mono(lines, width=126, title="G2 实测环境输出  ·  D:\\cadreasoner_env\\python.exe check_environment.py  ·  2026-12-17", font_size=26, title_size=25, line_gap=10)
-    out = HERE / "artifacts" / "evidence" / "typeset_environment_debug_NOT_REPORT.png"
-    img.save(out)
-    return out
-
-
 def make_input_treatments():
     """Two-row contact sheet of the actual first-iteration treatment inputs."""
     labels = [
@@ -219,77 +150,6 @@ def make_input_treatments():
     out = ASSETS / "fig3_input_treatments.png"
     img.save(out)
     return out
-
-
-def make_run_log_evidence():
-    """Terminal-style snapshot of selected REAL events in run_log.jsonl."""
-    rows = [json.loads(x) for x in (HERE / "artifacts" / "main" / "run_log.jsonl").read_text(encoding="utf-8").splitlines()]
-    # First successful baseline run on the held-out-style smoke-test mesh.
-    chosen = []
-    for r in rows:
-        if r.get("timestamp", "") < "2026-12-17 09:10:40":
-            continue
-        if r.get("timestamp", "") > "2026-12-17 09:11:12":
-            break
-        if r.get("event") in ("model_loaded", "rendered", "generated", "executed", "evaluated"):
-            chosen.append(r)
-    # Also show the contrasting view-count degradation for the same target.
-    for r in rows:
-        if r.get("condition") == "views4_native_black" and r.get("target") == "00000093" and r.get("timestamp", "").startswith("2026-12-17 09:12"):
-            if r.get("event") in ("generated", "executed", "evaluated"):
-                chosen.append(r)
-    # Keep order of occurrence but de-duplicate dict identities.
-    seen = set()
-    uniq = []
-    for i, r in enumerate(chosen):
-        key = json.dumps(r, sort_keys=True, ensure_ascii=False)
-        if key not in seen:
-            seen.add(key)
-            uniq.append(r)
-    lines = [
-        "G2 / RAW RUN LOG SNAPSHOT   source: artifacts\\main\\run_log.jsonl",
-        "host: Windows / NVIDIA GeForce RTX 3060 12 GiB / offline checkpoint / greedy, seed=42",
-        "=" * 112,
-    ]
-    for r in uniq:
-        tm = r["timestamp"][11:19]
-        ev = r["event"]
-        if ev == "model_loaded":
-            lines.append(f"{tm}  model_loaded   GPU={r['gpu']}  load={r['seconds']}s")
-        elif ev == "rendered":
-            lines.append(f"{tm}  rendered       {r['condition']} target={r['target']} iter={r['iter']} size={r['size'][0]}x{r['size'][1]} sha={r['sha256'][:16]}")
-        elif ev == "generated":
-            lines.append(f"{tm}  generated      {r['condition']} target={r['target']} iter={r['iter']} out_tokens={r['output_tokens']} chars={r['generated_chars']} sec={r['seconds']}")
-        elif ev == "executed":
-            lines.append(f"{tm}  executed       {r['condition']} target={r['target']} iter={r['iter']} status={r['status']} type={r.get('error_type')} stl_bytes={r['stl_bytes']}")
-        elif ev == "evaluated":
-            val = f"{r['cd_x1000']:.6f}" if r.get("cd_x1000") is not None else "NA"
-            lines.append(f"{tm}  evaluated      {r['condition']} target={r['target']} iter={r['iter']} mesh_valid={r['mesh_valid']} CDx1000={val} IoU={r.get('iou')}")
-    img = mono(lines, width=132, title="G2 受控推理原始事件摘录  ·  D:\\cadreasoner_env\\python.exe  ·  2026-12-17", font_size=21, title_size=23, line_gap=12)
-    out = HERE / "artifacts" / "evidence" / "typeset_runlog_debug_NOT_REPORT.png"
-    img.save(out)
-    return out
-
-
-SHORT = {
-    "base_8v_native_black": "基线\n8视·238·黑底",
-    "views4_native_black": "4视角\n黑底",
-    "views2_native_black": "2视角\n黑底",
-    "res_low112_black": "低分辨率\n224×448",
-    "res_high336_black": "高分辨率\n672×1344",
-    "bg_white": "白底\n#FFFFFF",
-    "bg_gray": "中灰底\n#808080",
-}
-ORDER = list(SHORT)
-COLORS = {
-    "base_8v_native_black": "#334155",
-    "views4_native_black": "#2563EB",
-    "views2_native_black": "#60A5FA",
-    "res_low112_black": "#7C3AED",
-    "res_high336_black": "#A855F7",
-    "bg_white": "#D97706",
-    "bg_gray": "#F59E0B",
-}
 
 
 def read_csv_dicts(path):
@@ -435,15 +295,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.only in (None, "architecture"):
         print(make_architecture())
-    # Fig. 2 and Fig. 4 in the report are now GENUINE JupyterLab browser screenshots
-    # under assets/ (captured with screenshot_jupyter.py).  The former typeset
-    # console helpers below are intentionally NOT called by default so they can
-    # never overwrite the real screenshots.
-    if args.only == "typeset-environment-debug":
-        print(make_environment_evidence())
+    # 图2、图4直接使用JupyterLab里截下的原始画面，不在这里生成或修改。
     if args.only in (None, "inputs"):
         print(make_input_treatments())
-    if args.only == "typeset-runlog-debug":
-        print(make_run_log_evidence())
     if args.only in (None, "results"):
         print(make_result_figures())
