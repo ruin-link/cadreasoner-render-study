@@ -923,7 +923,7 @@ code_block([
     "├─ make_figures.py            # 画结构图、输入对照图和统计图，不生成或改写截图",
     "├─ build_report.py            # 生成可编辑DOCX，并把汇总表里的数填进报告",
     "├─ artifacts/main/            # 原始run_log.jsonl、每条件/目标/轮次的程序、STL、PNG、JSON",
-    "├─ artifacts/evidence/        # Jupyter截图原图、裁剪图和实际运行过的临时Notebook",
+    "├─ artifacts/lab_notes/       # Jupyter截图原图、裁剪图和实际运行过的临时Notebook",
     "├─ tables/                    # per_iteration.csv, aggregate.csv, paired_by_target.csv等",
     "└─ report/                    # DOCX初稿、图源与Word分页检查记录",
 ])

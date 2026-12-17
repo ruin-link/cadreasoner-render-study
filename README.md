@@ -69,8 +69,8 @@
 $py = 'D:\cadreasoner_env\python.exe'
 $orig = 'D:\cadreasoner_package\cadreasoner_package\CADReasoner'
 $cache = 'D:\cadreasoner_package\cadreasoner_package\data\hf_cache'
-$env:G2_PROJECT_DIR = $orig
-$env:G2_HF_CACHE_ROOT = $cache
+$env:RENDER_PROJECT_DIR = $orig
+$env:RENDER_HF_CACHE_ROOT = $cache
 
 & $py run_conditions.py `
   --conditions base_8v_native_black views4_native_black views2_native_black `

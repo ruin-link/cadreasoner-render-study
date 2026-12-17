@@ -23,7 +23,7 @@ from configs import get_condition  # noqa: E402
 
 PROJECT_DIR = Path(
     os.environ.get(
-        "G2_PROJECT_DIR",
+        "RENDER_PROJECT_DIR",
         r"D:\cadreasoner_package\cadreasoner_package\CADReasoner",
     )
 )

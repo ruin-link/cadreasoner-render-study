@@ -42,10 +42,10 @@ def parse_args() -> argparse.Namespace:
 ARGS = parse_args()
 
 PACKAGE_ROOT = Path(
-    os.environ.get("G2_PACKAGE_ROOT", r"D:\cadreasoner_package\cadreasoner_package")
+    os.environ.get("RENDER_PACKAGE_ROOT", r"D:\cadreasoner_package\cadreasoner_package")
 )
-PROJECT_DIR = Path(os.environ.get("G2_PROJECT_DIR", str(PACKAGE_ROOT / "CADReasoner")))
-HF_CACHE_ROOT = Path(os.environ.get("G2_HF_CACHE_ROOT", str(PACKAGE_ROOT / "data" / "hf_cache")))
+PROJECT_DIR = Path(os.environ.get("RENDER_PROJECT_DIR", str(PACKAGE_ROOT / "CADReasoner")))
+HF_CACHE_ROOT = Path(os.environ.get("RENDER_HF_CACHE_ROOT", str(PACKAGE_ROOT / "data" / "hf_cache")))
 HF_HUB_CACHE = HF_CACHE_ROOT / "hub"
 CHECKPOINT = "kulibinai/cadreasoner"
 _MODEL_REPO_CACHE = HF_HUB_CACHE / "models--kulibinai--cadreasoner"
